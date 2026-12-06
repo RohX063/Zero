@@ -29,7 +29,7 @@
 - [Roadmap](#-roadmap)
 - [Repository layout](#-repository-layout)
 - [Documentation index](#-documentation-index)
-- [Provenance and independence](#-provenance-and-independence)
+- [venance and independence](#-provenance-and-independence)
 - [Known limitations](#-known-limitations)
 - [Author and license](#-author-and-license)
 
@@ -466,8 +466,9 @@ zero/
 
 ## 🧬 Provenance and independence
 
-ZERO is being developed as an independent engine. Early versions were architecturally
-inspired by other open-source engines, and R3.4 began replacing that inheritance:
+Zero's early quiescence search was based on techniques from other open-source engines. It has since been fully rewritten (R3.4-R3.5).
+Search constants and parameters are documented in docs/PARAMETER_PROVENANCE.md. 
+All other code is original, with techniques taken from published descriptions (Chess Programming Wiki).
 
 - Search constants that matched another engine were replaced with **ZERO-owned, tunable**
   parameters that have neutral defaults.
