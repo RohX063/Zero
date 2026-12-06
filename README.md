@@ -466,10 +466,7 @@ zero/
 
 ## 🧬 Provenance and independence
 
-Zero's early quiescence search was based on techniques from other open-source engines. It has since been fully rewritten (R3.4-R3.5).
-Search constants and parameters are documented in docs/PARAMETER_PROVENANCE.md. 
-All other code is original, with techniques taken from published descriptions (Chess Programming Wiki).
-
+Early versions of Zero used search structure and constants modeled on other open-source engines (quiescence search, LMR, null-move pruning, history). In R3.4 those constants were replaced with Zero-owned, tunable parameters, and the quiescence search was rewritten. Each change is logged in docs/PARAMETER_PROVENANCE.md.
 - Search constants that matched another engine were replaced with **ZERO-owned, tunable**
   parameters that have neutral defaults.
 - Each constant, its old value and its new value are recorded in
@@ -478,7 +475,7 @@ All other code is original, with techniques taken from published descriptions (C
   author and date.
 - Stockfish is used as a **test opponent and calibration reference**, not as a code source.
 
-The structural clean-up is ongoing. The roadmap and the provenance log show what is still
+Features not yet implemented will be written from published descriptions and logged in the provenance file. The roadmap and the provenance log show what is still
 to be re-derived.
 
 ---
