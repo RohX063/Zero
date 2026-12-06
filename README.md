@@ -121,7 +121,7 @@ Reading it honestly: self-play gains tend to overstate gains against other engin
 ### Build with CMake
 
 ```bash
-git clone <your-repository-url> zero
+git clone https://github.com/RohX063/Zero.git
 cd zero
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
