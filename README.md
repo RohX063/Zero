@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/zero-logo.jpg" alt="ZERO logo" width="240" />
+<img src="assets/Zero Logo.jpg" alt="ZERO logo" width="240" />
 
 #  ZERO
 
