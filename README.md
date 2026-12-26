@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/Zero Logo.png" alt="ZERO logo" width="160" style="max-width: 100%; border-radius: 28px;" />
+<img src="assets/Zero Logo.svg" alt="ZERO logo" width="160" style="max-width: 100%; border-radius: 28px;" />
 
 #  ZERO
 
