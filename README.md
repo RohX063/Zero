@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/zero-logo.jpg" alt="ZERO logo" width="240" />
+
 # ♟️ ZERO
 
 ### A UCI chess engine with a handcrafted evaluation, built from scratch in C++17
