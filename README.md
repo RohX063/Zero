@@ -490,8 +490,7 @@ to be re-derived.
 
 **License:** MIT License
 
-**Acknowledgements:** the [Chess Programming Wiki](https://www.chessprogramming.org/),
-[Cute Chess](https://cutechess.com/), and the wider computer-chess community.
+**Acknowledgements:** the [Chess Programming Wiki](https://www.chessprogramming.org/) and the wider computer-chess community.
 
 ---
 
