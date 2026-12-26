@@ -18,7 +18,7 @@
 
 ---
 
-## 📖 Table of contents
+##  Table of contents
 
 - [At a glance](#-at-a-glance)
 - [Strength and results](#-strength-and-results)
@@ -37,7 +37,7 @@
 
 ---
 
-## ✨ At a glance
+##  At a glance
 
 | | |
 |---|---|
@@ -53,7 +53,7 @@
 
 ---
 
-## 📊 Strength and results
+##  Strength and results
 
 > **How to read these numbers:** every figure below comes from a specific test setup,
 > listed next to it. Elo values are relative to that setup, not absolute ratings.
@@ -109,7 +109,7 @@ Reading it honestly: self-play gains tend to overstate gains against other engin
 
 ---
 
-## 🚀 Quick start
+##  Quick start
 
 ### Build with CMake
 
@@ -163,7 +163,7 @@ Mate scores are reported as `score mate N`.
 
 ---
 
-## 🧠 Features
+##  Features
 
 ### Board and move generation
 
@@ -206,7 +206,7 @@ Mate scores are reported as `score mate N`.
 
 ---
 
-## 🔍 Search pipeline
+##  Search pipeline
 
 ```mermaid
 flowchart TD
@@ -239,7 +239,7 @@ flowchart TD
 
 ---
 
-## ⚙️ UCI options
+##  UCI options
 
 All search constants are exposed as options, so they can be tuned with SPSA or checked in
 SPRT without recompiling.
@@ -306,7 +306,7 @@ SPRT without recompiling.
 
 ---
 
-## ✅ Testing and validation
+##  Testing and validation
 
 ### Perft (move generation)
 
@@ -339,7 +339,7 @@ ctest --test-dir build --output-on-failure
 
 ---
 
-## 🎛️ Tuning and match tooling
+##  Tuning and match tooling
 
 All tools live in [`tuning/`](tuning).
 
@@ -373,7 +373,7 @@ adjudication off, use one thread per engine, and give both engines the same hash
 
 ---
 
-## 🗺️ Roadmap
+##  Roadmap
 
 Each change must beat the frozen previous build on the same suite before it is merged.
 
@@ -410,7 +410,7 @@ Each change must beat the frozen previous build on the same suite before it is m
 
 ---
 
-## 📁 Repository layout
+##  Repository layout
 
 ```text
 zero/
@@ -443,7 +443,7 @@ zero/
 
 ---
 
-## 📚 Documentation index
+##  Documentation index
 
 | Document | Contents |
 |---|---|
@@ -459,7 +459,7 @@ zero/
 
 ---
 
-## 🧬 Provenance and independence
+##  Provenance and independence
 
 ZERO is being developed as an independent engine. Early versions were architecturally
 inspired by other open-source engines, and R3.4 began replacing that inheritance:
@@ -476,7 +476,7 @@ to be re-derived.
 
 ---
 
-## ⚠️ Known limitations
+##  Known limitations
 
 - Move generation still filters legality with make/undo. (Quiescence quiet-check generation was dead code in R3.4 and is now off by default; see `CHANGELOG_QSEARCH_LAYER0.md`.)
 - No futility, late-move, SEE or razoring pruning yet.
@@ -486,7 +486,7 @@ to be re-derived.
 
 ---
 
-## 👤 Author and license
+##  Author and license
 
 **Author:** Rohan Singh
 
