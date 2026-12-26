@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">ZERO</title>
+  <desc id="desc">A rough silver hand-painted zero crossed by a sharp diagonal slash on a glossy black rounded-square background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#171920"/>
+      <stop offset="0.42" stop-color="#07080d"/>
+      <stop offset="1" stop-color="#020305"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="48%" cy="43%" r="67%">
+      <stop offset="0" stop-color="#242735" stop-opacity=".46"/>
+      <stop offset=".58" stop-color="#0a0b10" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".38"/>
+    </radialGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f4f5"/>
+      <stop offset=".24" stop-color="#aeb1b8"/>
+      <stop offset=".52" stop-color="#686d78"/>
+      <stop offset=".77" stop-color="#e1e2e5"/>
+      <stop offset="1" stop-color="#858994"/>
+    </linearGradient>
+    <linearGradient id="slash" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#aeb1b8"/>
+      <stop offset=".48" stop-color="#f4f4f5"/>
+      <stop offset="1" stop-color="#c7c9cf"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
+      <stop offset=".45" stop-color="#dce0ea" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="510" height="510" rx="91" fill="url(#bg)"/>
+  <rect x="1" y="1" width="510" height="510" rx="91" fill="url(#centerGlow)"/>
+  <rect x="2" y="2" width="508" height="508" rx="90" fill="none" stroke="#777d8b" stroke-opacity=".18" stroke-width="2"/>
+
+  <!-- Quiet glossy reflections on the black glass surface. -->
+  <path d="M28 125 C70 59 125 25 194 18" fill="none" stroke="url(#gloss)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 141 C81 75 122 48 166 34" fill="none" stroke="#c9cfdd" stroke-opacity=".09" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M323 492 C401 467 461 414 493 338" fill="none" stroke="url(#gloss)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M352 488 C416 462 462 421 485 374" fill="none" stroke="#d6d9e1" stroke-opacity=".08" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Loose, layered brush-ring: deliberately uneven and not a perfect ellipse. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M264 120 C220 117 176 136 148 168 C118 202 105 246 117 292 C128 338 160 373 204 390 C246 407 293 399 330 375 C371 348 394 306 393 261 C393 219 374 177 341 149 C320 131 292 120 264 120"
+          stroke="#525761" stroke-width="27" opacity=".42"/>
+    <path d="M260 127 C218 128 180 145 153 178 C126 211 116 252 127 292 C139 334 169 364 209 381 C249 397 291 389 324 368 C358 347 382 311 384 270"
+          stroke="url(#silver)" stroke-width="19" opacity=".88"/>
+    <path d="M145 193 C128 221 122 251 129 282 C139 330 174 365 217 380"
+          stroke="#f0f1f3" stroke-width="7" opacity=".56"/>
+    <path d="M164 166 C193 139 224 129 256 130" stroke="#f4f4f5" stroke-width="5" opacity=".62"/>
+    <path d="M279 129 C320 132 352 156 371 188" stroke="#d8dae0" stroke-width="8" opacity=".44"/>
+    <path d="M381 214 C398 254 388 305 360 340" stroke="#e6e7ea" stroke-width="8" opacity=".62"/>
+    <path d="M342 359 C309 390 269 401 228 390" stroke="#c6c9cf" stroke-width="10" opacity=".68"/>
+    <path d="M197 385 C164 369 140 341 129 309" stroke="#8b909a" stroke-width="5" opacity=".58"/>
+
+    <!-- Fine dry-brush trails and broken contour marks. -->
+    <path d="M137 202 C151 174 171 154 195 143" stroke="#fff" stroke-width="2.5" opacity=".72"/>
+    <path d="M153 177 C174 151 201 137 229 132" stroke="#dfe1e5" stroke-width="2" opacity=".62"/>
+    <path d="M282 139 C311 144 336 160 351 182" stroke="#fff" stroke-width="2" opacity=".48"/>
+    <path d="M393 247 C400 279 392 311 375 337" stroke="#fff" stroke-width="2.3" opacity=".6"/>
+    <path d="M359 365 C333 389 301 402 270 405" stroke="#e9eaed" stroke-width="2.4" opacity=".68"/>
+    <path d="M194 392 C168 380 148 360 137 340" stroke="#f5f5f6" stroke-width="1.8" opacity=".45"/>
+    <path d="M119 276 C116 293 119 310 125 326" stroke="#d6d8dd" stroke-width="2" opacity=".5"/>
+    <path d="M341 151 C360 166 374 186 383 208" stroke="#fff" stroke-width="1.5" opacity=".42"/>
+    <path d="M166 354 C181 371 199 381 218 387" stroke="#fff" stroke-width="1.6" opacity=".42"/>
+  </g>
+
+  <!-- Small flecks make the paint feel physical rather than mathematically clean. -->
+  <g fill="#e8e9ec">
+    <path d="M112 181 l7 -12 1 8 -6 9z" opacity=".65"/>
+    <path d="M132 157 l5 -7 1 5 -5 6z" opacity=".45"/>
+    <path d="M189 122 l8 -3 -5 5z" opacity=".45"/>
+    <path d="M365 174 l5 5 -7 -2z" opacity=".56"/>
+    <path d="M402 282 l-4 9 -1 -8z" opacity=".5"/>
+    <path d="M367 358 l-8 7 3 -8z" opacity=".62"/>
+    <path d="M286 410 l-8 2 6 -5z" opacity=".48"/>
+    <path d="M151 370 l-5 -7 7 4z" opacity=".46"/>
+    <circle cx="105" cy="337" r="1.7" opacity=".64"/>
+    <circle cx="406" cy="217" r="1.4" opacity=".62"/>
+    <circle cx="318" cy="116" r="1.3" opacity=".5"/>
+    <circle cx="225" cy="405" r="1.2" opacity=".55"/>
+  </g>
+
+  <!-- Jagged, tapered slash, with intentionally uneven brush edges. -->
+  <path d="M75 438
+           L91 413 L119 380 L150 346 L180 312 L211 280
+           L245 245 L278 211 L312 178 L348 144 L388 109
+           L430 76 L419 96 L390 128 L361 159 L329 194
+           L297 228 L264 262 L231 296 L198 330 L166 363
+           L132 396 L101 423 L82 441 Z"
+        fill="url(#slash)" opacity=".96"/>
+  <path d="M83 433 C148 360 201 299 258 241 C315 183 373 124 425 82"
+        fill="none" stroke="#f7f7f8" stroke-width="3.2" stroke-linecap="round" opacity=".88"/>
+  <path d="M96 416 C161 344 211 289 270 229 C323 175 374 127 415 94"
+        fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".76"/>
+  <path d="M79 440 L111 397 L144 363" fill="none" stroke="#f3f4f5" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+  <path d="M345 164 L382 124 L415 95" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+  <path d="M250 253 L270 233 L291 212" fill="none" stroke="#565b65" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+
+  <g fill="#e9eaed">
+    <path d="M65 451 l18 -23 -5 15 -13 14z" opacity=".72"/>
+    <path d="M427 72 l13 -11 -8 15 -8 7z" opacity=".85"/>
+    <path d="M304 198 l11 -15 -4 12 -8 9z" opacity=".48"/>
+    <circle cx="94" cy="395" r="1.8" opacity=".68"/>
+    <circle cx="432" cy="105" r="1.5" opacity=".65"/>
+    <circle cx="323" cy="184" r="1.2" opacity=".55"/>
+  </g>
+</svg>
