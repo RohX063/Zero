@@ -16,10 +16,12 @@ struct PawnFeatures {
     int passed = 0;
     int connected = 0;
     int islands = 0;
+    int passedAdvanceUnits = 0;
 };
 
 // Analyze one side's pawn structure from the given friendly/enemy pawn bitboards.
 PawnFeatures analyzePawnStructure(Bitboard friendlyPawns, Bitboard enemyPawns, Color color);
+PawnFeatures analyzePawnEvaluationFeatures(const Position& position, Color color);
 
 // Pawn-structure evaluation from White's point of view.
 int evaluatePawns(const Position& position);

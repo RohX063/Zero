@@ -11,6 +11,8 @@ namespace Zero::Evaluation {
 struct KingSafetyFeatures {
     Square kingSquare = SQ_NONE;
     int shieldPawns = 0;
+    int shieldFirstRankPawns = 0;
+    int shieldSecondRankPawns = 0;
     int shieldStrength = 0;
     int missingShield = 0;
     int pawnStorm = 0;
@@ -23,6 +25,9 @@ struct KingSafetyFeatures {
     int safeEscapeSquares = 0;
     int unsafeEscapeSquares = 0;
     int phase256 = 0;
+    int convergingAttack = 0;
+    int nonlinearDanger = 0;
+    int proximityPressure = 0;
     int score = 0;
 };
 

@@ -15,6 +15,8 @@ struct ThreatFeatures {
     int attackedPieces = 0;
     int hangingPieces = 0;
     int loosePieces = 0;
+    int hangingMaterialCp = 0;
+    int looseMaterialCp = 0;
     int multiAttackedPieces = 0;
     int pawnThreats = 0;
     int forks = 0;
@@ -23,6 +25,7 @@ struct ThreatFeatures {
     int xrayTargets = 0;
     int skewers = 0;
     int promotionThreats = 0;
+    int convergence = 0;
     int score = 0;
 };
 

@@ -328,7 +328,9 @@ ThreatFeatures analyzeThreats(const Position& position, Color color)
     result.skewers = countSkewers(position, color);
     result.promotionThreats = countPromotionThreats(position, color);
 
-    const int convergence = std::max(0,
+    result.hangingMaterialCp = hangingValue;
+    result.looseMaterialCp = looseValue;
+    result.convergence = std::max(0,
         result.attackedPieces
         + result.multiAttackedPieces
         + result.forks
@@ -336,8 +338,8 @@ ThreatFeatures analyzeThreats(const Position& position, Color color)
         - 2);
 
     result.score = ATTACKED_PIECE_BONUS * result.attackedPieces
-                 + (HANGING_SCALE * hangingValue) / 100
-                 + (LOOSE_SCALE * looseValue) / 100
+                 + (HANGING_SCALE * result.hangingMaterialCp) / 100
+                 + (LOOSE_SCALE * result.looseMaterialCp) / 100
                  + MULTI_ATTACK_BONUS * result.multiAttackedPieces
                  + PAWN_THREAT_BONUS * result.pawnThreats
                  + FORK_BONUS * result.forks
@@ -346,7 +348,7 @@ ThreatFeatures analyzeThreats(const Position& position, Color color)
                  + XRAY_BONUS * result.xrayTargets
                  + SKEWER_BONUS * result.skewers
                  + PROMOTION_BONUS * result.promotionThreats
-                 + CONVERGENCE_BONUS * convergence * convergence;
+                 + CONVERGENCE_BONUS * result.convergence * result.convergence;
 
     return result;
 }

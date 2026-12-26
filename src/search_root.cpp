@@ -95,10 +95,10 @@ SearchResult Worker::searchRootIteration(Depth depth)
 
         Value score;
 
-        if (Rules::moveCausesThreefold(position_, move)) {
-            // Exact root-level repetition result: this move cannot score above
-            // a draw, so do not let LMR/PVS/TT noise turn a forced repetition
-            // into a candidate that looks better than an available win.
+        if (Rules::isThreefoldRepetition(position_)) {
+            // The root move has already been made above. Inspect the resulting
+            // position directly; moveCausesThreefold() expects the pre-move
+            // position and would apply this move a second time.
             score = VALUE_DRAW;
         } else if (firstMove) {
             score = -search(position_,

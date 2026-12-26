@@ -129,8 +129,7 @@ int Worker::lmrReduction(Depth depth,
     const int m = std::clamp(moveCount, 1, int(MAX_MOVES));
     int reduction1024 = lmrTable_[d][m];
 
-    // Contextual LMR model. Every coefficient is independently exposed to
-    // SPSA, while the logarithmic depth*move interaction remains frozen.
+    // Adjust the base reduction for the current node and move history.
     if (pvNode)
         reduction1024 += lmrParams_.pvAdjust;
     if (cutNode)
@@ -147,8 +146,7 @@ int Worker::lmrReduction(Depth depth,
     reduction1024 += std::clamp(continuationHistoryScore, -32767, 32767)
                    * lmrParams_.continuationCoeff / 1024;
 
-    // Narrow windows are expected-cut/expected-fail-low probes: reduce a bit
-    // less there than inside wide PV windows.
+    /// Use smaller reductions with narrow windows.
     reduction1024 -= std::clamp(alphaBetaWindow, 1, 512) * 128 / 512;
 
     return std::max(0, reduction1024);
@@ -190,8 +188,7 @@ Value Worker::search(Position& position, Stack* ss, Depth depth, Value alpha, Va
     if (shouldStop())
         return VALUE_DRAW;
 
-    // Draws are scored before anything else, including at the horizon, so a
-    // repetition one ply from the leaf is never hidden by qsearch.
+    // Check for draws before entering qsearch.
     if (ss->ply > 0 && Rules::isDrawInSearch(position, ss->ply))
         return VALUE_DRAW;
 
@@ -200,8 +197,7 @@ Value Worker::search(Position& position, Stack* ss, Depth depth, Value alpha, Va
     if (depth <= 0)
         return QSearch(*this).run(position, ss, alpha, beta);
 
-    // Mate-distance clamp: no line from here can be better than mating on the
-    // next ply or worse than being mated right now.
+    // Keep mate scores within the distance reachable from this ply.
     if (ss->ply > 0) {
         alpha = std::max(alpha, Value(-VALUE_MATE + ss->ply));
         beta  = std::min(beta,  Value(VALUE_MATE - ss->ply - 1));
@@ -211,9 +207,7 @@ Value Worker::search(Position& position, Stack* ss, Depth depth, Value alpha, Va
 
     const bool pvNode = alpha + 1 < beta;
 
-    // The parent publishes the reduction it applied to reach this node in its
-    // own stack slot; read it once and clear it so a later full-depth
-    // re-search from the parent never inherits a stale value.
+    // Consume the parent's reduction before any possible re-search.
     const int priorReduction = ss->ply >= 1 ? (ss - 1)->reduction : 0;
     if (ss->ply >= 1)
         (ss - 1)->reduction = 0;
@@ -225,8 +219,7 @@ Value Worker::search(Position& position, Stack* ss, Depth depth, Value alpha, Va
         ? TranspositionTable::value_from_tt(ttData.value, ss->ply)
         : VALUE_DRAW;
 
-    // TT cutoffs only at non-PV nodes (PV nodes keep their exact window), and
-    // never close to the fifty-move horizon where stored scores are unreliable.
+    // Avoid TT cutoffs at PV nodes and near the 50-move boundary.
     if (!pvNode && ttData.hit && ttData.depth >= depth
         && position.halfmove_clock() < 90) {
         if (ttData.bound == BOUND_EXACT)
@@ -250,7 +243,6 @@ Value Worker::search(Position& position, Stack* ss, Depth depth, Value alpha, Va
 
     const bool haveParentEval = ss->ply >= 1 && ss->evalValid && (ss - 1)->evalValid;
 
-    // Hindsight depth correction (see search_mistake.h).
     if (haveParentEval && ss->ply >= 2 && depth >= 3) {
         HindsightParams hp;
         hp.recoverReduction = params_.hindsightRecoverReduction;
@@ -263,10 +255,7 @@ Value Worker::search(Position& position, Stack* ss, Depth depth, Value alpha, Va
 
     const bool opponentWorsened = haveParentEval && opponentWorsening(*ss, *(ss - 1));
 
-    // Null-move pruning at expected cut nodes.
-    //  * margin and reduction come from SearchParams (ZERO-tuned)
-    //  * a null cutoff is a reduced proof, so it never writes a TT entry
-    //  * deep cutoffs are verified with null moves disabled underneath
+    // Null-move cutoffs are not stored directly; deeper ones need verification.
     if (depth >= std::max(3, params_.nmpMinDepth)
         && !pvNode
         && cutNode

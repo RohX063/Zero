@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "project": "ZERO NMP SPSA Phase 1",
+  "note": "ZERO-native initial values and bounded perturbation/gain scales. These are starting settings for ZERO's own experiment, not borrowed engine parameters.",
+  "parameters": {
+    "NMPMinDepth": {
+      "value": 4,
+      "min": 3,
+      "max": 12,
+      "c0": 2.0,
+      "a0": 12.0
+    },
+    "NMPMarginBase": {
+      "value": 110,
+      "min": -200,
+      "max": 600,
+      "c0": 60.0,
+      "a0": 360.0
+    },
+    "NMPMarginPerDepth": {
+      "value": 10,
+      "min": 0,
+      "max": 40,
+      "c0": 5.0,
+      "a0": 30.0
+    },
+    "NMPReductionBase": {
+      "value": 3,
+      "min": 1,
+      "max": 6,
+      "c0": 1.0,
+      "a0": 6.0
+    },
+    "NMPDepthDivisor": {
+      "value": 4,
+      "min": 2,
+      "max": 8,
+      "c0": 1.0,
+      "a0": 6.0
+    },
+    "NMPEvalDivisor": {
+      "value": 300,
+      "min": 64,
+      "max": 800,
+      "c0": 100.0,
+      "a0": 600.0
+    },
+    "NMPEvalCap": {
+      "value": 3,
+      "min": 0,
+      "max": 6,
+      "c0": 1.0,
+      "a0": 6.0
+    },
+    "NMPVerifyDepth": {
+      "value": 10,
+      "min": 6,
+      "max": 30,
+      "c0": 3.0,
+      "a0": 18.0
+    },
+    "NMPVerifyPercent": {
+      "value": 65,
+      "min": 25,
+      "max": 100,
+      "c0": 10.0,
+      "a0": 60.0
+    }
+  },
+  "schedule": {
+    "alpha": 0.602,
+    "gamma": 0.101,
+    "a_offset": 100.0,
+    "seed": 20261116
+  }
+}

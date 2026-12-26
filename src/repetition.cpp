@@ -93,12 +93,9 @@ bool isDrawInSearch(const Position& position, int ply)
 
 bool moveCausesThreefold(Position& position, const Move& move)
 {
-    // A third occurrence is only reachable if the current position has
-    // already appeared at least twice. Avoid a speculative make/undo in the
-    // overwhelmingly common non-repetition case.
-    if (repetitionCount(position) < 2)
-        return false;
-
+    // The destination position may already have appeared twice even when the
+    // current position has appeared only once. Therefore the current position's
+    // repetition count cannot safely reject this candidate before make/undo.
     StateInfo nextState;
     position.doMove(move, nextState);
     const bool repeats = isThreefoldRepetition(position);

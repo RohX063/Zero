@@ -1,0 +1,51 @@
+{
+  "anchor": {
+    "NMPDepthDivisor": 4,
+    "NMPEvalCap": 3,
+    "NMPEvalDivisor": 300,
+    "NMPMarginBase": 110,
+    "NMPMarginPerDepth": 10,
+    "NMPMinDepth": 4,
+    "NMPReductionBase": 3,
+    "NMPVerifyDepth": 10,
+    "NMPVerifyPercent": 65
+  },
+  "best": {
+    "candidate": "minus",
+    "iteration": 1,
+    "node_ratio_vs_anchor": 0.8505123290220412,
+    "objective": 54.79391421459847,
+    "params": {
+      "NMPDepthDivisor": 5,
+      "NMPEvalCap": 2,
+      "NMPEvalDivisor": 200,
+      "NMPMarginBase": 50,
+      "NMPMarginPerDepth": 5,
+      "NMPMinDepth": 3,
+      "NMPReductionBase": 4,
+      "NMPVerifyDepth": 7,
+      "NMPVerifyPercent": 55
+    },
+    "regression_failure_rate": 0.0,
+    "score": 0.5479391421459847
+  },
+  "completed_iterations": 1,
+  "engine": "C:\\Users\\rohan\\OneDrive\\Music\\Cypher\\ZERO_2.6_R3.5_QS-L0\\zero_r35_texel_v01_reference.exe",
+  "engine_sha256": "d9011b0b9e1fa01096f2eb8cf6268aad2de560cd1f38cc45a1d4610322b57c17",
+  "final_theta": {
+    "NMPDepthDivisor": 5.787475268373145,
+    "NMPEvalCap": 1.212524731626855,
+    "NMPEvalDivisor": 298.21252473162684,
+    "NMPMarginBase": 108.21252473162686,
+    "NMPMarginPerDepth": 8.212524731626855,
+    "NMPMinDepth": 3.0,
+    "NMPReductionBase": 4.787475268373145,
+    "NMPVerifyDepth": 8.212524731626855,
+    "NMPVerifyPercent": 63.21252473162686
+  },
+  "games_per_iteration": 12,
+  "holdout_used": false,
+  "nominal_game_budget": 12,
+  "note": "SPSA output is a candidate. Validate on a separate paired match and reserved positions before promotion.",
+  "project": "ZERO NMP SPSA Phase 1"
+}

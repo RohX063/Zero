@@ -35,9 +35,10 @@ bool isInsufficientMaterial(const Position& position);
 //   * there is insufficient mating material.
 bool isDrawInSearch(const Position& position, int ply);
 
-// True when making the supplied legal move would create the third occurrence
-// of the resulting position in the current state chain. The move is applied
-// and undone internally, so callers keep ownership of the real search state.
+// Call with the position BEFORE the supplied legal move. Returns true when
+// making that move would create the third occurrence of the destination
+// position in the current state chain. The move is applied and undone
+// internally, so callers retain ownership of the real search state.
 bool moveCausesThreefold(Position& position, const Move& move);
 
 } // namespace Zero::Rules

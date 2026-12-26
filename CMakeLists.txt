@@ -10,6 +10,12 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(ZERO_USE_TEXEL_V01 "Use the frozen ZERO Texel V0.1 block-calibrated HCE" OFF)
+option(ZERO_USE_BIG_TEXEL_V1 "Use the frozen ZERO Big Texel V1.0 HCE candidate" OFF)
+if(ZERO_USE_TEXEL_V01 AND ZERO_USE_BIG_TEXEL_V1)
+    message(FATAL_ERROR "Select only one tuned HCE profile: V0.1 or Big Texel V1.0")
+endif()
+
 set(ZERO_SOURCES
     src/main.cpp
     src/uci.cpp
@@ -36,6 +42,7 @@ set(ZERO_SOURCES
     src/evaluation/mobility.cpp
     src/evaluation/king.cpp
     src/evaluation/threats.cpp
+    src/evaluation/texel_features.cpp
     src/pst.cpp
 )
 
@@ -50,7 +57,43 @@ endfunction()
 
 add_executable(zero ${ZERO_SOURCES})
 target_include_directories(zero PRIVATE src)
+if(ZERO_USE_TEXEL_V01)
+    target_compile_definitions(zero PRIVATE ZERO_USE_TEXEL_V01=1)
+elseif(ZERO_USE_BIG_TEXEL_V1)
+    target_compile_definitions(zero PRIVATE ZERO_USE_BIG_TEXEL_V1=1)
+endif()
 zero_enable_warnings(zero)
+
+
+# Texel tuning feature extraction. This small executable evaluates positions
+# with ZERO's production HCE and emits exact component contributions.
+set(ZERO_EVALUATION_SOURCES
+    src/bitboard.cpp
+    src/position.cpp
+    src/zobrist.cpp
+    src/evaluation.cpp
+    src/evaluation/material.cpp
+    src/evaluation/pawns.cpp
+    src/evaluation/mobility.cpp
+    src/evaluation/king.cpp
+    src/evaluation/threats.cpp
+    src/evaluation/texel_features.cpp
+    src/pst.cpp
+)
+
+add_executable(zero_texel_feature_dump
+    tools/texel_feature_dump.cpp
+    ${ZERO_EVALUATION_SOURCES}
+)
+target_include_directories(zero_texel_feature_dump PRIVATE src)
+zero_enable_warnings(zero_texel_feature_dump)
+
+add_executable(zero_big_texel_feature_dump
+    tools/big_texel_feature_dump.cpp
+    ${ZERO_EVALUATION_SOURCES}
+)
+target_include_directories(zero_big_texel_feature_dump PRIVATE src)
+zero_enable_warnings(zero_big_texel_feature_dump)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -93,6 +136,19 @@ if(BUILD_TESTING)
     zero_enable_warnings(repetition_search_test)
     add_test(NAME repetition_search COMMAND repetition_search_test)
 
+    add_executable(repetition_root_regression_test
+        tests/repetition_root_regression_test.cpp
+        src/bitboard.cpp src/position.cpp src/movegen.cpp src/movepick.cpp
+        src/zobrist.cpp src/tt.cpp src/search.cpp src/qsearch.cpp src/search_root.cpp src/search_time.cpp
+        src/repetition.cpp src/history.cpp src/countermove.cpp src/killer.cpp
+        src/search_helpers.cpp src/search_mistake.cpp
+        src/evaluation.cpp src/evaluation/material.cpp src/evaluation/pawns.cpp
+        src/evaluation/mobility.cpp src/evaluation/king.cpp src/evaluation/threats.cpp src/pst.cpp
+    )
+    target_include_directories(repetition_root_regression_test PRIVATE src)
+    zero_enable_warnings(repetition_root_regression_test)
+    add_test(NAME repetition_root_regression COMMAND repetition_root_regression_test)
+
     add_executable(position_integrity_test
         tests/position_integrity.cpp src/bitboard.cpp src/position.cpp src/movegen.cpp src/zobrist.cpp
     )
@@ -112,6 +168,31 @@ if(BUILD_TESTING)
     target_include_directories(mistake_punisher_test PRIVATE src)
     zero_enable_warnings(mistake_punisher_test)
     add_test(NAME mistake_punisher COMMAND mistake_punisher_test)
+
+    add_executable(texel_evaluation_breakdown_test
+        tests/texel_evaluation_breakdown_test.cpp
+        ${ZERO_EVALUATION_SOURCES}
+    )
+    target_include_directories(texel_evaluation_breakdown_test PRIVATE src)
+    zero_enable_warnings(texel_evaluation_breakdown_test)
+    add_test(NAME texel_evaluation_breakdown COMMAND texel_evaluation_breakdown_test)
+
+    add_executable(big_texel_features_test
+        tests/big_texel_features_test.cpp
+        ${ZERO_EVALUATION_SOURCES}
+    )
+    target_include_directories(big_texel_features_test PRIVATE src)
+    zero_enable_warnings(big_texel_features_test)
+    add_test(NAME big_texel_features COMMAND big_texel_features_test)
+
+    add_executable(big_texel_v1_runtime_test
+        tests/big_texel_v1_runtime_test.cpp
+        ${ZERO_EVALUATION_SOURCES}
+    )
+    target_include_directories(big_texel_v1_runtime_test PRIVATE src)
+    target_compile_definitions(big_texel_v1_runtime_test PRIVATE ZERO_USE_BIG_TEXEL_V1=1)
+    zero_enable_warnings(big_texel_v1_runtime_test)
+    add_test(NAME big_texel_v1_runtime COMMAND big_texel_v1_runtime_test)
 endif()
 
 # Python tuning harness is intentionally runtime-only and does not add Python as

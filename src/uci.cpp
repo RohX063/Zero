@@ -213,7 +213,13 @@ void uciLoop()
     std::string command;
     while (std::getline(std::cin, command)) {
         if (command == "uci") {
+#if defined(ZERO_USE_BIG_TEXEL_V1) && ZERO_USE_BIG_TEXEL_V1
+            std::cout << "id name ZERO 2.6 R3.5 BigTexel V1.0\n";
+#elif defined(ZERO_USE_TEXEL_V01) && ZERO_USE_TEXEL_V01
+            std::cout << "id name ZERO 2.6 R3.5 Texel V0.1\n";
+#else
             std::cout << "id name ZERO 2.6 R3.5 QS-L0\n";
+#endif
             std::cout << "id author Rohan Singh\n";
             std::cout << "option name Hash type spin default 16 min 1 max 4096\n";
             std::cout << "option name Move Overhead type spin default 20 min 0 max 2000\n";

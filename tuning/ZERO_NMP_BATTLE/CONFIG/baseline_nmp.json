@@ -1,0 +1,11 @@
+{
+    "NMPMinDepth":  4,
+    "NMPMarginBase":  110,
+    "NMPMarginPerDepth":  10,
+    "NMPReductionBase":  3,
+    "NMPDepthDivisor":  4,
+    "NMPEvalDivisor":  300,
+    "NMPEvalCap":  3,
+    "NMPVerifyDepth":  10,
+    "NMPVerifyPercent":  65
+}

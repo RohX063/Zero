@@ -6,7 +6,7 @@
 
 ![Language](https://img.shields.io/badge/C%2B%2B-17-blue?logo=cplusplus)
 ![Protocol](https://img.shields.io/badge/protocol-UCI-success)
-![Version](https://img.shields.io/badge/version-2.6%20R3.4%20Clean-orange)
+![Version](https://img.shields.io/badge/version-2.6%20R3.5%20QS--L0-orange)
 ![Eval](https://img.shields.io/badge/eval-HCE-informational)
 ![Status](https://img.shields.io/badge/status-active%20development-yellow)
 
@@ -47,7 +47,7 @@
 | **Search** | Iterative-deepening principal-variation search with a transposition table |
 | **Evaluation** | Handcrafted: material, piece-square tables, mobility, pawn structure, king safety, threats |
 | **Threads** | Single-threaded (multi-threading is planned) |
-| **Next milestone** | ThreatForge port, then pruning stack, then tapered and tuned evaluation |
+| **Next milestone** | ZERO 2.7: search-tree efficiency engineering |
 
 ---
 
@@ -55,15 +55,6 @@
 
 > **How to read these numbers:** every figure below comes from a specific test setup,
 > listed next to it. Elo values are relative to that setup, not absolute ratings.
-
-### Rating of the previous generation (R3.3)
-
-| Measurement | Result |
-|---|---|
-| Stockfish `UCI_LimitStrength` / `UCI_Elo` calibration | **≈ 2270** |
-
-This figure is relative: it depends on the Stockfish version, time control, hash and
-hardware used. R3.4 has not been re-measured on the same scale yet.
 
 ### R3.4 Clean vs R3.3 (self-play)
 
@@ -392,6 +383,7 @@ Each change must beat the frozen previous build on the same suite before it is m
 - [ ] Evaluation cache, pawn hash, static eval stored in the TT
 
 **Phase B: pruning**
+- [x] Null-move pruning with verification; nine NMP parameters completed a 500-iteration SPSA tuning run (candidate validation remains separate)
 - [ ] Reverse futility and futility pruning
 - [ ] Late-move pruning
 - [ ] SEE pruning
@@ -402,10 +394,10 @@ Each change must beat the frozen previous build on the same suite before it is m
 - [ ] Tapered middlegame/endgame piece-square tables
 - [ ] Endgame king table, stronger passed pawns
 - [ ] Draw scaling for known drawish endings
-- [ ] Texel tuning on quiet positions from match PGNs
+- [x] Texel tuning on quiet positions from match PGNs
 
 **Phase D: search refinement**
-- [ ] Aspiration windows
+- [x] Aspiration windows
 - [ ] Singular extensions
 - [ ] More continuation-history plies, correction history
 - [ ] Smarter time management
@@ -476,7 +468,6 @@ inspired by other open-source engines, and R3.4 began replacing that inheritance
   [`docs/PARAMETER_PROVENANCE.md`](docs/PARAMETER_PROVENANCE.md).
 - New features are written from published technique descriptions and logged there with
   author and date.
-- Stockfish is used as a **test opponent and calibration reference**, not as a code source.
 
 The structural clean-up is ongoing. The roadmap and the provenance log show what is still
 to be re-derived.
@@ -486,10 +477,10 @@ to be re-derived.
 ## ⚠️ Known limitations
 
 - Move generation still filters legality with make/undo. (Quiescence quiet-check generation was dead code in R3.4 and is now off by default; see `CHANGELOG_QSEARCH_LAYER0.md`.)
-- No futility, late-move, SEE or razoring pruning yet, and no aspiration windows.
+- No futility, late-move, SEE or razoring pruning yet.
 - Evaluation is not tapered, so the king table is middlegame-only.
 - UCI runs on a single thread: `stop`, `ponder` and an unbounded `go infinite` are not supported.
-- Elo figures come from self-play and a Stockfish-calibrated scale, not from a public rating list.
+- Elo figures are relative to their stated test setups and are not public rating-list ratings.
 
 ---
 

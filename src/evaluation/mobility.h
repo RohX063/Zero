@@ -4,6 +4,8 @@
 #include "../bitboard.h"
 #include "../types.h"
 
+#include <array>
+
 class Position;
 
 namespace Zero::Evaluation {
@@ -21,6 +23,12 @@ struct MobilityFeatures {
     int safeBishop = 0;
     int safeRook = 0;
     int safeQueen = 0;
+
+    std::array<int, 9> knightHistogram{};
+    std::array<int, 14> bishopHistogram{};
+    std::array<int, 15> rookHistogram{};
+    std::array<int, 28> queenHistogram{};
+    int safeMobilityBonusUnits = 0;
 };
 
 // Analyze non-pawn, non-king piece mobility for one side.

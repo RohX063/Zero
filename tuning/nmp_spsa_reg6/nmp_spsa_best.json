@@ -1,0 +1,19 @@
+{
+  "candidate": "plus",
+  "iteration": 2,
+  "node_ratio_vs_anchor": 1.1409970031396488,
+  "objective": 64.7698419839934,
+  "params": {
+    "NMPDepthDivisor": 2,
+    "NMPEvalCap": 6,
+    "NMPEvalDivisor": 395,
+    "NMPMarginBase": 168,
+    "NMPMarginPerDepth": 17,
+    "NMPMinDepth": 5,
+    "NMPReductionBase": 1,
+    "NMPVerifyDepth": 15,
+    "NMPVerifyPercent": 58
+  },
+  "regression_failure_rate": 0.0,
+  "score": 0.647698419839934
+}

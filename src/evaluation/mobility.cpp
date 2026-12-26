@@ -68,14 +68,22 @@ MobilityFeatures analyzeMobility(const Position& position, Color color)
     const Bitboard ownPieces = position.pieces(color);
     const Bitboard enemyKing = position.pieces(enemy, KING);
     const Bitboard enemyPawnAttacks = pawnAttackMap(position, enemy);
+    const auto recordMobility = [&](int mobility, int safe, auto& histogram) {
+        ++histogram[static_cast<std::size_t>(mobility)];
+        const int safeSurplus = std::max(0, safe - mobility / 2);
+        result.safeMobilityBonusUnits += std::min(6, safeSurplus);
+    };
 
     Bitboard knights = position.pieces(color, KNIGHT);
     while (knights) {
         const Square sq = pop_lsb(knights);
         const Bitboard attacks = Bitboards::KnightAttacks[sq];
         const Bitboard destinations = attacks & ~ownPieces & ~enemyKing;
-        result.knight += popcount(destinations);
-        result.safeKnight += popcount(destinations & ~enemyPawnAttacks);
+        const int mobility = popcount(destinations);
+        const int safe = popcount(destinations & ~enemyPawnAttacks);
+        result.knight += mobility;
+        result.safeKnight += safe;
+        recordMobility(mobility, safe, result.knightHistogram);
     }
 
     Bitboard bishops = position.pieces(color, BISHOP);
@@ -83,8 +91,11 @@ MobilityFeatures analyzeMobility(const Position& position, Color color)
         const Square sq = pop_lsb(bishops);
         const Bitboard attacks = Bitboards::bishop_attacks(sq, occupied);
         const Bitboard destinations = attacks & ~ownPieces & ~enemyKing;
-        result.bishop += popcount(destinations);
-        result.safeBishop += popcount(destinations & ~enemyPawnAttacks);
+        const int mobility = popcount(destinations);
+        const int safe = popcount(destinations & ~enemyPawnAttacks);
+        result.bishop += mobility;
+        result.safeBishop += safe;
+        recordMobility(mobility, safe, result.bishopHistogram);
     }
 
     Bitboard rooks = position.pieces(color, ROOK);
@@ -92,8 +103,11 @@ MobilityFeatures analyzeMobility(const Position& position, Color color)
         const Square sq = pop_lsb(rooks);
         const Bitboard attacks = Bitboards::rook_attacks(sq, occupied);
         const Bitboard destinations = attacks & ~ownPieces & ~enemyKing;
-        result.rook += popcount(destinations);
-        result.safeRook += popcount(destinations & ~enemyPawnAttacks);
+        const int mobility = popcount(destinations);
+        const int safe = popcount(destinations & ~enemyPawnAttacks);
+        result.rook += mobility;
+        result.safeRook += safe;
+        recordMobility(mobility, safe, result.rookHistogram);
     }
 
     Bitboard queens = position.pieces(color, QUEEN);
@@ -101,8 +115,11 @@ MobilityFeatures analyzeMobility(const Position& position, Color color)
         const Square sq = pop_lsb(queens);
         const Bitboard attacks = Bitboards::queen_attacks(sq, occupied);
         const Bitboard destinations = attacks & ~ownPieces & ~enemyKing;
-        result.queen += popcount(destinations);
-        result.safeQueen += popcount(destinations & ~enemyPawnAttacks);
+        const int mobility = popcount(destinations);
+        const int safe = popcount(destinations & ~enemyPawnAttacks);
+        result.queen += mobility;
+        result.safeQueen += safe;
+        recordMobility(mobility, safe, result.queenHistogram);
     }
 
     return result;

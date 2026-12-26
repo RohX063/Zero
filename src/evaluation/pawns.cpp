@@ -109,7 +109,9 @@ int evaluateFeatures(const PawnFeatures& f)
          -ISOLATED_PAWN_PENALTY * f.isolated
          -BACKWARD_PAWN_PENALTY * f.backward
          +CONNECTED_PAWN_BONUS * f.connected
-         -PAWN_ISLAND_PENALTY * std::max(0, f.islands - 1);
+         -PAWN_ISLAND_PENALTY * std::max(0, f.islands - 1)
+         +PASSED_PAWN_BASE_BONUS * f.passed
+         +PASSED_PAWN_ADVANCE_BONUS * f.passedAdvanceUnits;
 }
 
 } // namespace
@@ -159,44 +161,35 @@ PawnFeatures analyzePawnStructure(Bitboard friendlyPawns, Bitboard enemyPawns, C
     return f;
 }
 
-int evaluatePawns(const Position& position)
+PawnFeatures analyzePawnEvaluationFeatures(const Position& position, Color color)
 {
     using namespace Zero;
+    const Color enemy = ~color;
+    const Bitboard friendlyPawns = position.pieces(color, PAWN);
+    const Bitboard enemyPawns = position.pieces(enemy, PAWN);
+    PawnFeatures features = analyzePawnStructure(friendlyPawns, enemyPawns, color);
 
-    const Bitboard whitePawns = position.pieces(WHITE, PAWN);
-    const Bitboard blackPawns = position.pieces(BLACK, PAWN);
+    Bitboard passed = friendlyPawns;
+    while (passed) {
+        const Square sq = pop_lsb(passed);
+        if (!isPassedPawn(sq, enemyPawns, color))
+            continue;
 
-    auto sideScore = [&](Bitboard friendly, Bitboard enemy, Color color) {
-        const PawnFeatures f = analyzePawnStructure(friendly, enemy, color);
-        int score = evaluateFeatures(f);
+        const int advanceRank = color == WHITE
+            ? rank_of(sq) + 1
+            : rank_of(sq) - 1;
+        const bool blocked = advanceRank < 0 || advanceRank > 7
+            || position.piece_on(make_square(file_of(sq), advanceRank)) != EMPTY;
+        if (!blocked)
+            features.passedAdvanceUnits += std::max(0, pawnRelativeRank(sq, color) - 3);
+    }
 
-        Bitboard passed = friendly;
-        while (passed) {
-            const Square sq = pop_lsb(passed);
-            if (!isPassedPawn(sq, enemy, color))
-                continue;
+    return features;
+}
 
-            const int rr = pawnRelativeRank(sq, color);
-            score += PASSED_PAWN_BASE_BONUS;
-
-            const int advanceRank = color == WHITE
-                ? rank_of(sq) + 1
-                : rank_of(sq) - 1;
-
-            const bool blocked = advanceRank < 0 || advanceRank > 7
-                || position.piece_on(make_square(file_of(sq), advanceRank)) != EMPTY;
-
-            // Advancement is valuable only when the pawn actually has a
-            // forward route. A blocked passed pawn remains structurally useful,
-            // but it should not receive dynamic advancement credit.
-            if (!blocked)
-                score += PASSED_PAWN_ADVANCE_BONUS * std::max(0, rr - 3);
-        }
-
-        return score;
-    };
-
-    return sideScore(whitePawns, blackPawns, WHITE)
-         - sideScore(blackPawns, whitePawns, BLACK);
+int evaluatePawns(const Position& position)
+{
+    return evaluateFeatures(analyzePawnEvaluationFeatures(position, WHITE))
+         - evaluateFeatures(analyzePawnEvaluationFeatures(position, BLACK));
 }
 } // namespace Zero::Evaluation

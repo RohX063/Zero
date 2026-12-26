@@ -205,6 +205,7 @@ void analyzeShield(const Position& position,
             firstFound = (friendlyPawns & square_bb(make_square(file, firstRank))) != 0;
             if (firstFound) {
                 ++result.shieldPawns;
+                ++result.shieldFirstRankPawns;
                 result.shieldStrength += SHIELD_FIRST_RANK;
             }
         }
@@ -213,6 +214,7 @@ void analyzeShield(const Position& position,
             const bool secondFound = (friendlyPawns & square_bb(make_square(file, secondRank))) != 0;
             if (secondFound) {
                 ++result.shieldPawns;
+                ++result.shieldSecondRankPawns;
                 result.shieldStrength += SHIELD_SECOND_RANK;
             }
         }
@@ -378,20 +380,20 @@ KingSafetyFeatures analyzeKingSafety(const Position& position, Color color)
         + PAWN_STORM     * result.pawnStorm
         + UNSAFE_ESCAPE  * result.unsafeEscapeSquares;
 
-    const int convergingAttack = std::max(0,
+    result.convergingAttack = std::max(0,
         result.ringAttackers + result.directAttackers - 2);
-    const int nonlinearDanger = convergingAttack * convergingAttack;
+    result.nonlinearDanger = result.convergingAttack * result.convergingAttack;
+    result.proximityPressure = kingProximityPressure(position, result.kingSquare, enemy);
 
     const int rawSafety = result.shieldStrength
                         - MISSING_SHIELD * result.missingShield
                         - ringDanger
-                        - nonlinearDanger
+                        - result.nonlinearDanger
                         + SAFE_ESCAPE * result.safeEscapeSquares;
 
     // Enemy pieces physically approaching the king matter, but only as a small
     // supplement because attack maps already capture the stronger tactical fact.
-    const int proximity = kingProximityPressure(position, result.kingSquare, enemy);
-    result.score = scaleKingSafety(rawSafety - 2 * proximity, result.phase256);
+    result.score = scaleKingSafety(rawSafety - 2 * result.proximityPressure, result.phase256);
 
     return result;
 }

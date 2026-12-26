@@ -1,0 +1,28 @@
+{
+  "project": "ZERO Big Texel Tuning V1.0",
+  "source_archive": "ZERO_2.6_R3.5_QS-L0(2).zip",
+  "source_archive_sha256": "29d71b657736109359865d2c5f674ccf18f00109fc441894f5825edda769d60b",
+  "parameter_inventory": {
+    "hce_coefficients": 324,
+    "texel_logistic_k": 1,
+    "total_optimization_variables": 325,
+    "material_policy": "fixed centipawn anchor"
+  },
+  "verification": {
+    "git_apply_check_against_uploaded_source": "passed",
+    "linux_release_build": "passed_gnu_14_2",
+    "ctest": "10_of_10_passed",
+    "python_tests": "4_of_4_passed",
+    "gradient_finite_difference": "passed",
+    "feature_smoke_rows": 10000,
+    "feature_smoke_accepted": 10000,
+    "feature_smoke_rejected": 0,
+    "max_abs_source_reconstruction_residual_cp": 2.200781,
+    "old_vs_patched_hce_score_parity_rows": 10000,
+    "old_vs_patched_hce_score_parity_max_cp": 0,
+    "windows_msvc": "not_tested",
+    "full_dataset_optimization": "not_run"
+  },
+  "independence_policy": "Feature definitions, coefficients, constraints, and optimizer are derived from ZERO source and ZERO dataset. No external engine implementation or parameter table is used.",
+  "production_policy": "Candidate parameters are exported but are not applied to production evaluation automatically. Match strength testing is required before promotion."
+}
