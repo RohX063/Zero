@@ -488,8 +488,7 @@ to be re-derived.
 
 **Author:** Rohan Singh
 
-**License:** *not yet chosen*. Add a `LICENSE` file before publishing widely
-(MIT, Apache-2.0 and GPL-3.0 are the usual choices for chess engines).
+**License:** MIT License
 
 **Acknowledgements:** the [Chess Programming Wiki](https://www.chessprogramming.org/),
 [Cute Chess](https://cutechess.com/), and the wider computer-chess community.
